@@ -1,0 +1,115 @@
+/* 全ての要素をメモ帳のフォント (Consolas) で統一する。色は黒背景に白文字のみ */
+* {
+  box-sizing: border-box;
+  font-family: "Consolas", "ＭＳ ゴシック", monospace;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+}
+
+#game {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* KILLSはページの一番左上 = 文字が初期配置される場所に置く */
+#top-row {
+  position: relative;
+}
+
+#hud {
+  margin: 0;
+  padding: 0;
+}
+
+/* 操作表示はKILLSと同じ高さで、中央に置く */
+#controls {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0;
+}
+
+#stage {
+  position: relative;
+  flex: 1;
+  background: #000;
+  overflow: hidden;
+}
+
+/* 地面: webページの端から端まで、一番低い位置に1本の線 */
+#ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  white-space: pre;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* キャラクターはすべてテキスト */
+.actor {
+  position: absolute;
+  width: 40px;
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.1;
+  white-space: pre;
+  color: #fff;
+  user-select: none;
+}
+
+/* プレイヤーは1行ずつ分けて描く (腕の行だけをずらせるようにするため) */
+.prow {
+  margin: 0;
+  white-space: pre;
+}
+
+.bullet {
+  position: absolute;
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+  white-space: nowrap;
+  user-select: none;
+}
+
+#gameover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+#gameover-title {
+  font-size: 36px;
+  font-weight: bold;
+}
+
+#gameover-retry {
+  margin-top: 12px;
+}
+
+#gameover.hidden {
+  display: none;
+}

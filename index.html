@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text Stick Figures</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game">
+    <div id="top-row">
+      <pre id="hud">KILLS: 0</pre>
+      <pre id="controls">ADで移動、spaceで攻撃</pre>
+    </div>
+
+    <div id="stage">
+      <pre id="ground"></pre>
+      <div id="gameover" class="hidden">
+        <div id="gameover-title">GAME OVER</div>
+        <div id="gameover-retry">Rでリトライ</div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
